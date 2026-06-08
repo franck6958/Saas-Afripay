@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ───────────────────────────  AfriHub — Design System  ───────────────────────────
+   Thème : « Midnight Aurora » — sombre, néon, premium.
+   Palette : violet électrique + cyan + or chaud (accent panafricain discret).
+*/
+
+@theme {
+  /* Surfaces */
+  --color-void: #05060c;
+  --color-ink: #0a0c16;
+  --color-surface: #0e1120;
+  --color-surface-2: #141832;
+  --color-line: #232845;
+
+  /* Neon — accents */
+  --color-violet: #7c5cff;
+  --color-violet-soft: #a489ff;
+  --color-cyan: #22e3d6;
+  --color-cyan-soft: #6ff3ea;
+  --color-gold: #ffcb52;
+  --color-magenta: #ff5ca8;
+
+  /* Sémantique */
+  --color-success: #34e2a3;
+  --color-warning: #ffb547;
+  --color-danger: #ff5d6c;
+
+  /* Texte */
+  --color-fg: #eef1ff;
+  --color-fg-muted: #99a0c4;
+  --color-fg-dim: #5d6488;
+
+  /* Fonts */
+  --font-display: var(--font-display), "Sora", system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Shadows / glow */
+  --shadow-glow-violet: 0 0 0 1px rgba(124, 92, 255, 0.25), 0 12px 40px -12px rgba(124, 92, 255, 0.55);
+  --shadow-glow-cyan: 0 0 0 1px rgba(34, 227, 214, 0.25), 0 12px 40px -12px rgba(34, 227, 214, 0.5);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ambient aurora behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(34, 227, 214, 0.12), transparent 55%),
+    radial-gradient(46rem 34rem at 50% 120%, rgba(255, 92, 168, 0.10), transparent 55%);
+  pointer-events: none;
+}
+
+/* Subtle grid texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
+  pointer-events: none;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-line);
+  background-clip: padding-box;
+}
+
+/* ───────────────────────────  Utilities  ─────────────────────────── */
+
+@utility glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@utility glass-strong {
+  background: linear-gradient(180deg, rgba(20, 24, 50, 0.85), rgba(10, 12, 22, 0.9));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-fg) 10%, var(--color-violet-soft) 55%, var(--color-cyan-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-violet { box-shadow: var(--shadow-glow-violet); }
+@utility glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+
+/* ───────────────────────────  Keyframes  ─────────────────────────── */
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-22px) scale(1.04); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(124, 92, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0); }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shimmer 1.6s infinite;
+}

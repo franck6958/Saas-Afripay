@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Builds / output
+/afrihub/.next/
+/afrihub/out/
+/afrihub/build/
+dist/
+build/
+/coverage
+
+# Env files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.pem
+
+# Vercel
+.vercel
